@@ -1,6 +1,6 @@
 package mpc.gestionbiblioteca.model;
 
-public class Libro extends MaterialBibliografico {
+public class Libro extends MaterialBibliografico implements IDisponible {
 
     private int paginas;
 
@@ -24,10 +24,12 @@ public class Libro extends MaterialBibliografico {
         this.paginas = paginas;
     }
 
+    @Override
     public String obtenerTipo() {
         return "Libro";
     }
 
+    @Override
     public String obtenerResultado() {
         return paginas + " páginas";
     }
