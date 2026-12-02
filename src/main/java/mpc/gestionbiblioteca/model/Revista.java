@@ -1,6 +1,6 @@
 package mpc.gestionbiblioteca.model;
 
-public class Revista extends MaterialBibliografico {
+public class Revista extends MaterialBibliografico implements IDisponible {
 
     private int numeroEdicion;
 
@@ -24,10 +24,12 @@ public class Revista extends MaterialBibliografico {
         this.numeroEdicion = numeroEdicion;
     }
 
+    @Override
     public String obtenerTipo() {
         return "Revista";
     }
 
+    @Override
     public String obtenerResultado() {
         return "Edicion " + numeroEdicion;
     }
