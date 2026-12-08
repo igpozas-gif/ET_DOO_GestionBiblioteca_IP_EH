@@ -7,15 +7,15 @@ import java.util.List;
 public interface IMaterialBibliograficoDao {
 
     List <MaterialBibliografico> listar()
-            throws PesistenciaException;
+            throws PersistenciaException;
 
     void agregar (MaterialBibliografico materialBibliografico)
-            throws PesistenciaException;
+            throws PersistenciaException;
 
     void actualizar (MaterialBibliografico materialBibliografico)
-            throws PesistenciaException;
+            throws PersistenciaException;
 
     void eliminar (long id)
-            throws PesistenciaException;
+            throws PersistenciaException;
 
 }

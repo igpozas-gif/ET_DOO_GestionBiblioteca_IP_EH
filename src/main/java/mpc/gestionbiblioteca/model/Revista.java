@@ -6,18 +6,18 @@ public class Revista extends MaterialBibliografico implements IDisponible {
 
     public Revista(long id, String codigo, String titulo, int numeroEdicion) {
         super(id, codigo, titulo);
-        setnumeroEdicion(numeroEdicion);
+        setNumeroEdicion(numeroEdicion);
     }
 
     public Revista(String codigo, String titulo, int numeroEdicion) {
         this(0, codigo, titulo, numeroEdicion);
     }
 
-    public int getnumeroEdicion() {
+    public int getNumeroEdicion() {
         return numeroEdicion;
     }
 
-    public void setnumeroEdicion(int numeroEdicion) {
+    public void setNumeroEdicion(int numeroEdicion) {
         if (numeroEdicion <= 0) {
             throw new IllegalArgumentException("El número de edición debe ser mayor a cero");
         }
