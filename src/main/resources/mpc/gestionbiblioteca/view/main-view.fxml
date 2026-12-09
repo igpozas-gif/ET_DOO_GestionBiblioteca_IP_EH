@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="mpc.gestionbiblioteca.controller.MainController"
+      spacing="12" prefWidth="980" prefHeight="540" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <!-- Barra superior: título + buscador en tiempo real -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Catálogo de biblioteca" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtBuscar" promptText="Buscar por código o título" prefWidth="260"/>
+        <ComboBox fx:id="cmbFiltroTipo" prefWidth="120"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+        <!-- Tabla de materiales -->
+        <TableView fx:id="tblMateriales" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="95"/>
+                <TableColumn fx:id="colTitulo" text="Título" prefWidth="210"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="95"/>
+                <TableColumn fx:id="colResultado" text="Resultado" prefWidth="140"/>
+            </columns>
+        </TableView>
+
+        <VBox spacing="10" prefWidth="340" style="-fx-border-color: #d0d7de; -fx-border-radius: 6; -fx-padding: 14;">
+            <Label text="Datos del material" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+            <VBox spacing="4">
+                <Label text="Código:"/>
+                <TextField fx:id="txtCodigo" promptText="Ej: A-01"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Título:"/>
+                <TextField fx:id="txtTitulo" promptText="Ej: El bosque"/>
+            </VBox>
+
+            <VBox spacing="4">
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cmbTipo" maxWidth="Infinity"/>
+            </VBox>
+
+            <VBox fx:id="boxLibro" spacing="4">
+                <Label text="Cantidad de páginas:"/>
+                <TextField fx:id="txtPaginas" promptText="Ej: 120"/>
+            </VBox>
+
+            <!-- Campo específico de Revista -->
+            <VBox fx:id="boxRevista" spacing="4" visible="false" managed="false">
+                <Label text="Número de edición:"/>
+                <TextField fx:id="txtNumeroEdicion" promptText="Ej: 24"/>
+            </VBox>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button fx:id="btnNuevo" text="Nuevo" onAction="#onNuevo"/>
+                <Button fx:id="btnGuardar" text="Guardar" onAction="#onGuardar"
+                        style="-fx-font-weight: bold;"/>
+                <Button fx:id="btnCancelar" text="Cancelar" onAction="#onCancelar"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"/>
+            </HBox>
+
+            <Label fx:id="lblMensaje" wrapText="true" text="" style="-fx-font-size: 12px;"/>
+
+            <HBox fx:id="boxConfirmacion" spacing="8" alignment="CENTER_LEFT"
+                  visible="false" managed="false"
+                  style="-fx-background-color: #fff3cd; -fx-padding: 8; -fx-background-radius: 4;">
+                <Label fx:id="lblConfirmacion" text="¿Confirmar eliminación?" wrapText="true" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnConfirmarEliminar" text="Sí" onAction="#onConfirmarEliminar"/>
+                <Button fx:id="btnCancelarEliminar" text="No" onAction="#onCancelarEliminar"/>
+            </HBox>
+        </VBox>
+    </HBox>
+</VBox>
