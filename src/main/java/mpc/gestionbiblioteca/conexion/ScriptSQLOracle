@@ -19,4 +19,13 @@ CREATE TABLE material_bibliografico (
         OR
         (tipo_material = 'Revista' AND numero_edicion IS NOT NULL AND paginas IS NULL)
     )
+
+    -- Datos de prueba
+    INSERT INTO MATERIAL_BIBLIOGRAFICO (codigo, titulo, tipo_material, paginas, numero_edicion)
+    VALUES ('A-01', 'Kamasutra', 'Libro', 120, NULL);
+
+    INSERT INTO MATERIAL_BIBLIOGRAFICO (codigo, titulo, tipo_material, paginas, numero_edicion)
+    VALUES ('B-02', 'Avon', 'Revista', NULL, 24);
+
+    COMMIT;
 );
